@@ -83,26 +83,41 @@ Expo SDK 54 · React Native 0.81 · React 19 · TypeScript 5.9 · expo-router 6
 
 ### 练习
 
+3 个进度环分别是今日时长、今日任务与近 30 天平均得分率，右滑将显示专注计时卡；下方为 4 类分区，每一类都有自己的一屏。
+
 <table>
   <tr>
     <td width="272" valign="top"><img src="docs/screenshots/06-practice.png" width="240" alt="练习" /></td>
     <td valign="top">
-      <p>3 个进度环分别是今日时长、今日任务与近 30 天平均得分率，右滑将显示专注计时卡；下方为 4 类分区：</p>
       <ul>
         <li>练习：往下按听说读写译 5 个板块列 9 种题型，点击后跳转二级页面，选择题库 / 文体 / 题目数，再逐题作答。</li>
-        <li>测验：积累与综合两档。积累先选题数，再按中文释义默写英文；综合选题库后随机抽题覆盖 5 个板块。测验作答只留记录，不计入打卡与统计。</li>
-        <li>题集：练习时收藏的题目，按板块与测验分成两组，列表按收藏日期分区。</li>
-        <li>能力趋势：今日、近 7 天、近 30 天、近 3 月四档，得分率、任务数、时长三张曲线，含当前水平分档。</li>
       </ul>
     </td>
   </tr>
-</table>
-
-<table>
   <tr>
-    <td align="center" width="33%"><img src="docs/screenshots/07-practice-quiz.png" width="200" alt="测验" /><br />测验</td>
-    <td align="center" width="33%"><img src="docs/screenshots/08-practice-sets.png" width="200" alt="题集" /><br />题集</td>
-    <td align="center" width="33%"><img src="docs/screenshots/09-practice-trend.png" width="200" alt="能力趋势" /><br />能力趋势</td>
+    <td width="272" valign="top"><img src="docs/screenshots/07-practice-quiz.png" width="240" alt="测验" /></td>
+    <td valign="top">
+      <ul>
+        <li>测验：积累与综合两档。积累先选题数，再按中文释义默写英文；综合选题库后随机抽题覆盖 5 个板块。</li>
+        <li>测验作答只留记录，不计入打卡与统计。</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="272" valign="top"><img src="docs/screenshots/08-practice-sets.png" width="240" alt="题集" /></td>
+    <td valign="top">
+      <ul>
+        <li>题集：练习时收藏的题目，按板块与测验分成两组，列表按收藏日期分区。</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="272" valign="top"><img src="docs/screenshots/09-practice-trend.png" width="240" alt="能力趋势" /></td>
+    <td valign="top">
+      <ul>
+        <li>能力趋势：今日、近 7 天、近 30 天、近 3 月四档，得分率、任务数、时长三张曲线，含当前水平分档。</li>
+      </ul>
+    </td>
   </tr>
 </table>
 
