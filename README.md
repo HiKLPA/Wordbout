@@ -17,6 +17,121 @@ Expo SDK 54 · React Native 0.81 · React 19 · TypeScript 5.9 · expo-router 6
 - 每日练习提醒：本机通知，当天已达标就不发；权限被拒只在设置页给说明，不反复弹窗。
 - 练习日历：本周 / 本月 / 今年三档打卡标记，可对漏掉的日期补签（每周 1 次免费额度）。
 
+## 界面
+
+截图取自 `expo export --platform web` 的产物，390×844 视口、DPR 2、界面语言简体中文，并预置了一份模拟的学习记录，所以进度环、趋势图、收藏夹都是用过一阵的样子。重出：`npm run e2e:build && npm run shots`。
+
+### 主页
+
+<img src="docs/screenshots/02-home.png" width="240" align="right" alt="主页" />
+
+一屏只做一件事：把要翻译的内容丢进来。品牌区与翻译条固定不动，落在屏高四分之一处，是整屏唯一的视觉重心；两个功能入口下沉到底栏正上方，与底栏同宽。
+
+- 翻译条：点开进中英翻译页，单词与整句都走这一条路。
+- 拍照翻译：调用相机或相册，先识别再翻译，原图不留本地。
+- 语音翻译：点一次开始录音、再点一次结束，识别原文后给整句译文与关键词词条。
+- 两个功能都受隐私开关约束，未同意政策时进去只看到授权入口。
+
+<br clear="both" />
+
+### 探索
+
+<img src="docs/screenshots/03-explore-ai.png" width="240" align="right" alt="探索" />
+
+顶部两档只留图标：左边是 AI 探索，右边是随机探索。空态给出三条示例提问，按最近学习情况现编，不是固定文案。
+
+- AI 探索：像聊天一样连续追问。问单词给完整词条，音标、释义、词源故事、同根词、近义词、词性变形、搭配、例句都在一屏；问区别、要词表、要背词计划给分段回答。
+- 回答里自动辨析出的重点词加粗并转强调色，中英混排不留多余空格。
+- 回复面板底部跟着给建议追问，点一下接上上文。
+- 答案优先走大模型，接口不通时退回离线词典，并如实标注来源；同一问题的答案带缓存，重复问不再计费。
+- 随机探索：从当前题库随机抽词，铺成比屏幕宽的词区或按 A-Z 排成一列，可选抽取数量、换一批，点词开详解面板，可直接收藏。
+
+<br clear="both" />
+
+### 课本
+
+<img src="docs/screenshots/05-textbook.png" width="240" align="right" alt="课本" />
+
+三个分区按收藏语义排：星标装自己收藏的单词，热门按学习人次排序，推荐是编辑挑选。课本卡片的封面、封面下进度条、点进去那一页的强调色同源，热门黄、推荐蓝、其余红。
+
+- 顶部继续学习条：最近在读的词库、当前进度与百分比，描边取那本书的卡面色，点一下直接回到上次的单词。
+- 星标区：只放收藏夹卡片，右上角更多进收藏夹列表，可当场新建、左滑删除。
+- 热门区：排序按学习人次，没人学过时退化成字典序，每日按配置时点刷新。
+- 推荐区：固定推荐词库，点卡片进词库详情开始学。
+- 五档题库贯穿全 App：日常、CET4、CET6、IELTS、TOEFL。
+
+<br clear="both" />
+
+### 练习
+
+<img src="docs/screenshots/06-practice.png" width="240" align="right" alt="练习" />
+
+顶部四枚图标胶囊切换四档，页头恒显示连续天数，右侧每周摘要直通练习日历。
+
+- 练习：三个进度环分别是今日时长、今日任务与近 30 天平均得分率，旁边是专注计时卡；往下按听说读写译五个板块列九种题型，点进去先选题库与文体，再逐题作答。
+- 测验：积累与综合两档。积累先选 20/40/60/80，再按中文释义默写英文；综合选题库后随机抽题覆盖五个板块。测验作答只留记录，不计入打卡与统计。
+- 题集：练习时加入题集的题目，按板块与测验分成两组，列表按收藏日期分区，点某题就从那题开始重做。
+- 能力趋势：今日、近 7 天、近 30 天、近 3 月四档，得分率、任务数、时长三张曲线，含当前水平分档。
+
+<br clear="both" />
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/07-practice-quiz.png" width="200" alt="测验" /><br />测验：积累与综合</td>
+    <td align="center" width="33%"><img src="docs/screenshots/08-practice-sets.png" width="200" alt="题集" /><br />题集：按板块与测验分组</td>
+    <td align="center" width="33%"><img src="docs/screenshots/09-practice-trend.png" width="200" alt="能力趋势" /><br />能力趋势：四档区间与三条曲线</td>
+  </tr>
+</table>
+
+### 更多
+
+<img src="docs/screenshots/17-more.png" width="240" align="right" alt="更多" />
+
+个人信息的落点，头像与昵称都在本页就地改，不跳二级页。
+
+- 头像：点头像弹出保存、更改、恢复默认，改动先存草稿，点保存才落库。
+- 昵称：点一下就地变输入框，2 到 16 字符校验，保存后立即同步。
+- 设置：字号、外观、三语界面、练习目标、每日提醒、隐私与数据。
+- 账号：扫码登录入口，登录后 AI 评分不限次数。
+- 关于与隐私：版本号、更新记录、隐私政策与用户协议全文。
+
+<br clear="both" />
+
+### 二级页面
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/10-library.png" width="190" alt="词库详情" /><br />词库详情</td>
+    <td align="center" width="25%"><img src="docs/screenshots/11-practice-answer.png" width="190" alt="练习作答" /><br />练习作答</td>
+    <td align="center" width="25%"><img src="docs/screenshots/12-translate.png" width="190" alt="中英翻译" /><br />中英翻译</td>
+    <td align="center" width="25%"><img src="docs/screenshots/13-favorites.png" width="190" alt="单词收藏夹" /><br />单词收藏夹</td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/04-explore-random.png" width="190" alt="随机探索" /><br />随机探索</td>
+    <td align="center" width="25%"><img src="docs/screenshots/14-folders.png" width="190" alt="收藏夹列表" /><br />收藏夹列表</td>
+    <td align="center" width="25%"><img src="docs/screenshots/15-calendar.png" width="190" alt="练习日历" /><br />练习日历</td>
+    <td align="center" width="25%"><img src="docs/screenshots/16-stats.png" width="190" alt="学习统计" /><br />学习统计</td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/18-settings.png" width="190" alt="设置" /><br />设置</td>
+    <td align="center" width="25%"><img src="docs/screenshots/01-onboarding.png" width="190" alt="引导页" /><br />引导与登录</td>
+    <td align="center" width="25%"><img src="docs/screenshots/19-qr-login.png" width="190" alt="扫码登录" /><br />扫码登录</td>
+    <td align="center" width="25%"><img src="docs/screenshots/20-about.png" width="190" alt="关于" /><br />关于与更新记录</td>
+  </tr>
+</table>
+
+- 词库详情：顶部进度条显示已学数量，正文是单词详解，音标、义项、派生词、常用短语、例句分组展开；右上角星标收藏，底部上一词与下一词，右端圆钮展开完整词表。
+- 练习作答：选题库、选题材、作答三段。提交后对错只落在选项上，底栏固定三枚按钮：查看解析、加入题集、下一题；主观题给分数、分项、问题定位与可执行建议。
+- 中英翻译：源语言自动识别，词典可在离线简明英汉、CC-CEDICT、Wiktionary 之间切换；输入英文时给前缀联想，结果面板右上角可收藏。
+- 单词收藏夹：同一个夹内四种看法，A-Z、按词性、按收藏时间、单词详解，详解视图直接左右翻词。
+- 收藏夹列表：时序、颜色、A-Z 三种排序，新建时可挑封面色，左滑删除，内置默认夹不可删。
+- 练习日历：本周、本月、今年三档，达标、补签、有练习、未练习四种标记；点某天看当天状态，漏掉的日期可补签，每周一次免费额度。
+- 学习统计：累计天数、总时长、总任务与近 30 天得分率，各题型正确率可展开曲线，支持导出 CSV 与 JSON、删除全部学习记录。
+- 设置：字号五档、明暗与高对比、减少动效、三语切换、每日练习目标、提醒时间与权限说明。
+- 引导与登录：隐私政策摘要在前，同意后可扫码登录、手机验证码登录或游客试用；暂不同意也能继续，仅拍照与语音翻译不可用。
+- 扫码登录：二维码由令牌生成，下方给出手机端确认步骤，可双击刷新。
+- 关于：版本号与逐版更新记录，正文可滚动，不联网。
+
 ## 运行
 
 ```bash
@@ -41,6 +156,7 @@ npm start                # Expo Go 扫码；或 npm run web
 | `tests/unit` | 领域逻辑单元测试（Vitest） |
 | `tests/e2e` | 浏览器端到端、性能测量与测试服务器（Playwright） |
 | `docs` | 需求规格说明书、测试过程记录 |
+| `docs/screenshots` | 本文档引用的界面截图，`npm run shots` 重出 |
 | `output` | PRD 源文件与项目复盘 |
 
 ## 工程规范
@@ -51,6 +167,7 @@ npm run lint         # 代码规范
 npm run i18n:check   # 词条构建与漏译审计，未收录应为 0
 npm run dict:build   # 重建词典数据（源数据约 30 MB，--no-download 走缓存）
 npm run fonts:subset # 字体子集化，同时产出原生用的 ttf 与 web 用的 woff2
+npm run shots        # 重出本文档用的界面截图（先 npm run e2e:build）
 ```
 
 本地化以中文原文为键，英文词表在 `src/i18n/en`，繁体由 OpenCC 生成不手改。词库、题库、门槛、超时与模型名集中在 `src/config/appConfig.ts`，改参数不需要发版。
