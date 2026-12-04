@@ -159,7 +159,6 @@ function seedState() {
 /* ---------- 截图清单 ---------- */
 
 const SHOTS = [
-  { name: '01-onboarding', path: '/onboarding', note: '引导页' },
   { name: '02-home', path: '/' },
   { name: '03-explore-ai', path: '/explore' },
   {
@@ -198,8 +197,6 @@ const SHOTS = [
   { name: '12-translate', path: '/translate', translate: true },
   { name: '13-favorites', path: '/favorites/fav-default' },
   { name: '14-folders', path: '/folders' },
-  { name: '15-calendar', path: '/practice-calendar' },
-  { name: '16-stats', path: '/stats' },
   { name: '17-more', path: '/more' },
   { name: '18-settings', path: '/settings' },
   { name: '19-qr-login', path: '/qr-login' },

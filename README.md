@@ -98,22 +98,19 @@ Expo SDK 54 · React Native 0.81 · React 19 · TypeScript 5.9 · expo-router 6
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="docs/screenshots/10-library.png" width="190" alt="词库详情" /><br />词库详情</td>
-    <td align="center" width="25%"><img src="docs/screenshots/11-practice-answer.png" width="190" alt="练习作答" /><br />练习作答</td>
-    <td align="center" width="25%"><img src="docs/screenshots/12-translate.png" width="190" alt="中英翻译" /><br />中英翻译</td>
-    <td align="center" width="25%"><img src="docs/screenshots/13-favorites.png" width="190" alt="单词收藏夹" /><br />单词收藏夹</td>
+    <td align="center" width="33%"><img src="docs/screenshots/10-library.png" width="190" alt="词库详情" /><br />词库详情</td>
+    <td align="center" width="33%"><img src="docs/screenshots/11-practice-answer.png" width="190" alt="练习作答" /><br />练习作答</td>
+    <td align="center" width="33%"><img src="docs/screenshots/12-translate.png" width="190" alt="中英翻译" /><br />中英翻译</td>
   </tr>
   <tr>
-    <td align="center" width="25%"><img src="docs/screenshots/04-explore-random.png" width="190" alt="随机探索" /><br />随机探索</td>
-    <td align="center" width="25%"><img src="docs/screenshots/14-folders.png" width="190" alt="收藏夹列表" /><br />收藏夹列表</td>
-    <td align="center" width="25%"><img src="docs/screenshots/15-calendar.png" width="190" alt="练习日历" /><br />练习日历</td>
-    <td align="center" width="25%"><img src="docs/screenshots/16-stats.png" width="190" alt="学习统计" /><br />学习统计</td>
+    <td align="center" width="33%"><img src="docs/screenshots/13-favorites.png" width="190" alt="单词收藏夹" /><br />单词收藏夹</td>
+    <td align="center" width="33%"><img src="docs/screenshots/04-explore-random.png" width="190" alt="随机探索" /><br />随机探索</td>
+    <td align="center" width="33%"><img src="docs/screenshots/14-folders.png" width="190" alt="收藏夹列表" /><br />收藏夹列表</td>
   </tr>
   <tr>
-    <td align="center" width="25%"><img src="docs/screenshots/18-settings.png" width="190" alt="设置" /><br />设置</td>
-    <td align="center" width="25%"><img src="docs/screenshots/01-onboarding.png" width="190" alt="引导页" /><br />引导与登录</td>
-    <td align="center" width="25%"><img src="docs/screenshots/19-qr-login.png" width="190" alt="扫码登录" /><br />扫码登录</td>
-    <td align="center" width="25%"><img src="docs/screenshots/20-about.png" width="190" alt="关于" /><br />关于与更新记录</td>
+    <td align="center" width="33%"><img src="docs/screenshots/18-settings.png" width="190" alt="设置" /><br />设置</td>
+    <td align="center" width="33%"><img src="docs/screenshots/19-qr-login.png" width="190" alt="扫码登录" /><br />扫码登录</td>
+    <td align="center" width="33%"><img src="docs/screenshots/20-about.png" width="190" alt="关于" /><br />关于与更新记录</td>
   </tr>
 </table>
 
@@ -121,11 +118,9 @@ Expo SDK 54 · React Native 0.81 · React 19 · TypeScript 5.9 · expo-router 6
 - 练习作答：选题库、选题材、作答三段。提交后对错只落在选项上，底栏固定三枚按钮：查看解析、加入题集、下一题；主观题给分数、分项、问题定位与可执行建议。
 - 中英翻译：源语言自动识别，词典可在离线简明英汉、CC-CEDICT、Wiktionary 间切换；输入英文时给前缀联想，结果面板右上角可收藏。
 - 单词收藏夹：4 种分类，A-Z、按词性、按收藏时间、单词详解。
+- 随机探索：从题库中的高频单词中随机抽取，可选抽取数量与呈现方式，点击后展示详解面板。
 - 收藏夹列表：时序、颜色、A-Z 3 种排序，新建时可挑封面色，左滑删除，内置默认夹不可删。
-- 练习日历：本周、本月、今年 3 档，达标、补签、有练习、未练习 4 种标记；点某天看当天状态，漏掉的日期可补签，每周 1 次额度。
-- 学习统计：累计天数、总时长、总任务与近 30 天得分率，各题型正确率可展开曲线，支持导出 CSV 与 JSON、删除全部学习记录。
 - 设置：显示大小、明暗与高对比、减少动效、三语切换、每日练习目标、提醒时间与权限说明。
-- 引导与登录：隐私政策摘要在前，同意后可扫码登录、手机验证码登录或游客试用。
 - 扫码登录：二维码由令牌生成，下方给出手机端确认步骤，可双击刷新。
 - 关于：版本号与逐版更新记录，正文可滚动，不联网。
 
@@ -154,7 +149,6 @@ npm start                # Expo Go 扫码；或 npm run web
 | `tests/e2e` | 浏览器端到端、性能测量与测试服务器（Playwright） |
 | `docs` | 需求规格说明书、测试过程记录 |
 | `docs/screenshots` | 本文档引用的界面截图，`npm run shots` 重出 |
-| `output` | PRD 源文件与项目复盘 |
 
 ## 工程规范
 
@@ -184,8 +178,6 @@ E2E_CHANNEL=msedge node tests/e2e/perf.mjs # 性能快照（首屏、传输量�
 
 - `docs/SRS.md` 需求规格说明书全文，九章，每条功能含验收标准。
 - `docs/testing.md` 测试过程、缺陷清单与性能优化记录。
-- `output/prd-wordbout` 产品需求文档的 HTML 源文件与排版脚本。
-- `output/interview-doc` 项目成熟度复盘与面试准备手册。
 
 ## 已知限制
 
