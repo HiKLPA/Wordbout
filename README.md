@@ -39,17 +39,26 @@ Expo SDK 54 · React Native 0.81 · React 19 · TypeScript 5.9 · expo-router 6
 
 ### 探索
 
+顶栏左侧是 AI 探索，右侧是随机探索。空态给出三条示例提问，按最近学习情况动态调整。
+
 <table>
   <tr>
-    <td width="272" valign="top"><img src="docs/screenshots/03-explore-ai.png" width="240" alt="探索" /></td>
+    <td width="272" valign="top"><img src="docs/screenshots/03-explore-ai.png" width="240" alt="AI 探索" /></td>
     <td valign="top">
-      <p>顶栏左侧是 AI 探索，右侧是随机探索。空态给出三条示例提问，按最近学习情况动态调整。</p>
       <ul>
         <li>AI 探索：像聊天一样连续追问。问单词给完整词条，音标、释义、词源故事、同根词、近义词、词性变形、搭配、例句都在一屏；问区别、要词表、要背词计划给分段回答。</li>
         <li>回答里自动辨析出的重点词加粗并转强调色，中英混排不留多余空格。</li>
         <li>回复面板底部跟着给建议追问，点一下接上上文。</li>
         <li>答案优先走大模型，接口不通时退回离线词典，并如实标注来源；同一问题的答案带缓存，重复问不再计费。</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="272" valign="top"><img src="docs/screenshots/04-explore-random.png" width="240" alt="随机探索" /></td>
+    <td valign="top">
+      <ul>
         <li>随机探索：从题库中的高频单词中随机抽取，铺成比屏幕宽的词区或按 A-Z 排成一列，可选抽取数量、换一批，点击后展示详解面板，可收藏进收藏夹。</li>
+        <li>切换排法只换呈现，不重抽词；点开任一词都能续到详解、收藏与朗读。</li>
       </ul>
     </td>
   </tr>
@@ -125,13 +134,13 @@ Expo SDK 54 · React Native 0.81 · React 19 · TypeScript 5.9 · expo-router 6
   </tr>
   <tr>
     <td align="center" width="33%"><img src="docs/screenshots/13-favorites.png" width="190" alt="单词收藏夹" /><br />单词收藏夹</td>
-    <td align="center" width="33%"><img src="docs/screenshots/04-explore-random.png" width="190" alt="随机探索" /><br />随机探索</td>
     <td align="center" width="33%"><img src="docs/screenshots/14-folders.png" width="190" alt="收藏夹列表" /><br />收藏夹列表</td>
+    <td align="center" width="33%"><img src="docs/screenshots/18-settings.png" width="190" alt="设置" /><br />设置</td>
   </tr>
   <tr>
-    <td align="center" width="33%"><img src="docs/screenshots/18-settings.png" width="190" alt="设置" /><br />设置</td>
     <td align="center" width="33%"><img src="docs/screenshots/19-qr-login.png" width="190" alt="扫码登录" /><br />扫码登录</td>
     <td align="center" width="33%"><img src="docs/screenshots/20-about.png" width="190" alt="关于" /><br />关于与更新记录</td>
+    <td align="center" width="33%"></td>
   </tr>
 </table>
 
@@ -139,7 +148,6 @@ Expo SDK 54 · React Native 0.81 · React 19 · TypeScript 5.9 · expo-router 6
 - 练习作答：选题库、选题材、作答三段。提交后对错只落在选项上，底栏固定三枚按钮：查看解析、加入题集、下一题；主观题给分数、分项、问题定位与可执行建议。
 - 中英翻译：源语言自动识别，词典可在离线简明英汉、CC-CEDICT、Wiktionary 间切换；输入英文时给前缀联想，结果面板右上角可收藏。
 - 单词收藏夹：4 种分类，A-Z、按词性、按收藏时间、单词详解。
-- 随机探索：从题库中的高频单词中随机抽取，可选抽取数量与呈现方式，点击后展示详解面板。
 - 收藏夹列表：时序、颜色、A-Z 3 种排序，新建时可挑封面色，左滑删除，内置默认夹不可删。
 - 设置：显示大小、明暗与高对比、减少动效、三语切换、每日练习目标、提醒时间与权限说明。
 - 扫码登录：二维码由令牌生成，下方给出手机端确认步骤，可双击刷新。
